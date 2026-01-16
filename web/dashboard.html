@@ -1,0 +1,389 @@
+<!-- web/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard • Expense Tracker</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="min-h-screen bg-[#070A12] text-slate-100">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#070A12]/70 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-500/30 to-cyan-400/20 border border-white/10 flex items-center justify-center shadow">
+          <span class="text-lg">🧾</span>
+        </div>
+        <div>
+          <p class="text-sm text-slate-400">Expense Tracker</p>
+          <p id="sessionLabel" class="text-xs text-slate-500">Signed in as: —</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="exportCsvBtn"
+          class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 hover:bg-white/10 transition">
+          Export CSV
+        </button>
+        <button id="logoutBtn"
+          class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200 hover:bg-rose-500/20 transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6">
+    <!-- Overview grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Total card -->
+      <div class="relative rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_20%_20%,rgba(168,85,247,0.20),transparent_45%),radial-gradient(600px_circle_at_80%_30%,rgba(34,211,238,0.12),transparent_45%)]"></div>
+
+        <div class="relative">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs uppercase tracking-widest text-slate-400">Total for</p>
+              <div class="mt-2 flex items-end gap-3 flex-wrap">
+                <p id="monthlyTotal" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-100">$0.00</p>
+                <p id="rangeHint" class="text-sm text-slate-500 pb-1">(This month)</p>
+              </div>
+            </div>
+
+            <!-- Range toggle -->
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-1 flex gap-1">
+              <button id="rangeMonthBtn" class="range-btn active" type="button">Month</button>
+              <button id="rangeWeekBtn" class="range-btn" type="button">Week</button>
+              <button id="rangeCustomBtn" class="range-btn" type="button">Custom</button>
+            </div>
+          </div>
+
+          <!-- Custom range pickers -->
+          <div id="customRangeRow" class="mt-3 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-xs text-slate-400">Start</label>
+                <input id="customStart" type="date"
+                  class="mt-1 w-full rounded-xl border border-white/10 bg-[#0B1020] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400">End</label>
+                <input id="customEnd" type="date"
+                  class="mt-1 w-full rounded-xl border border-white/10 bg-[#0B1020] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+              </div>
+            </div>
+            <button id="applyCustomBtn" type="button"
+              class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10 transition">
+              Apply custom range
+            </button>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button id="addExpenseBtn" type="button"
+              class="rounded-2xl bg-violet-500/15 border border-violet-400/30 px-4 py-3 font-semibold hover:bg-violet-500/25 transition">
+              + Add Expense
+            </button>
+
+            <button id="addPersonBtn" type="button"
+              class="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 px-4 py-3 font-semibold hover:bg-emerald-500/20 transition">
+              + Add People
+            </button>
+
+            <button id="scanReceiptBtn" type="button"
+              class="rounded-2xl bg-cyan-500/10 border border-cyan-400/25 px-4 py-3 font-semibold hover:bg-cyan-500/20 transition">
+              🧾 Scan receipt
+            </button>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-500">
+            MVP: “Scan receipt” imports the CSV you download from your Streamlit receipt scanner.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chart card -->
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_20px_60px_rgba(0,0,0,0.6)]">
+        <div class="flex items-center justify-between">
+          <p class="text-xs uppercase tracking-widest text-slate-400">Expense breakdown</p>
+          <p class="text-xs text-slate-500">by category</p>
+        </div>
+        <div class="mt-3 h-56">
+          <canvas id="expenseChart"></canvas>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Dark-mode palette.</p>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_20px_60px_rgba(0,0,0,0.6)]">
+        <div class="flex items-center justify-between">
+          <p class="text-xs uppercase tracking-widest text-slate-400">Recent activity</p>
+          <p class="text-xs text-slate-500">last 5</p>
+        </div>
+
+        <div id="recentActivity" class="mt-3 space-y-2">
+          <div class="text-sm text-slate-500">No activity yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search + filter row -->
+    <section class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div class="flex-1">
+        <input id="searchInput" type="search" placeholder="Search expenses..."
+          class="w-full rounded-2xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+      </div>
+      <div class="sm:w-64">
+        <select id="categoryFilter"
+          class="w-full rounded-2xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40">
+          <option value="">All Categories</option>
+          <option value="food">🍕 Food</option>
+          <option value="rent">🏠 Rent</option>
+          <option value="utilities">⚡ Utilities</option>
+          <option value="transport">🚗 Transport</option>
+          <option value="misc">📦 Misc</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="mt-3 rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_20px_60px_rgba(0,0,0,0.6)]">
+      <div class="px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold">Expenses</h2>
+          <p class="text-xs text-slate-500">Edit or delete entries. Totals respect range + filters.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-white/[0.03] text-slate-300">
+            <tr class="border-t border-white/10 border-b border-white/10">
+              <th class="p-4 text-left font-semibold">Date</th>
+              <th class="p-4 text-left font-semibold">Category</th>
+              <th class="p-4 text-left font-semibold">Amount</th>
+              <th class="p-4 text-left font-semibold">Description</th>
+              <th class="p-4 text-left font-semibold">People</th>
+              <th class="p-4 text-left font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody" class="divide-y divide-white/10">
+            <tr>
+              <td colspan="6" class="p-10 text-center text-slate-500">Loading…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Person breakdown -->
+    <section class="mt-3 rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_20px_60px_rgba(0,0,0,0.6)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold">💰 Individual Breakdown</h2>
+        <p class="text-xs text-slate-500">Split totals by people</p>
+      </div>
+      <div id="personBreakdownContainer" class="mt-3">
+        <p class="text-sm text-slate-500">Add people to see breakdowns.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Expense Modal -->
+  <div id="addExpenseModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4">
+    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-[#0B1020] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="expenseModalTitle" class="text-lg font-semibold">Add Expense</h3>
+        <button id="cancelBtn" type="button" class="text-slate-400 hover:text-slate-200">✕</button>
+      </div>
+
+      <form id="expenseForm" class="mt-4 space-y-3">
+        <input type="hidden" id="editExpenseId" value="" />
+
+        <div>
+          <label class="text-xs text-slate-400">Amount</label>
+          <input type="number" id="amount" step="0.01" required
+            class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400">Category</label>
+          <select id="category" required
+            class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/40">
+            <option value="">Select Category</option>
+            <option value="food">🍕 Food</option>
+            <option value="rent">🏠 Rent</option>
+            <option value="utilities">⚡ Utilities</option>
+            <option value="transport">🚗 Transport</option>
+            <option value="misc">📦 Misc</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400">Description</label>
+          <input type="text" id="description" required
+            class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400">Date</label>
+          <input type="date" id="date" required
+            class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/40"/>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400">People</label>
+          <div id="peopleCheckboxGroup" class="mt-2 flex flex-wrap gap-2">
+            <p class="text-sm text-slate-500">Add people first.</p>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="mt-2 w-full rounded-2xl bg-violet-500/20 border border-violet-400/30 px-4 py-3 font-semibold hover:bg-violet-500/30 transition">
+          Save
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add People Modal -->
+  <div id="addPersonModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4">
+    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-[#0B1020] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Add People</h3>
+        <button id="cancelPersonBtn" type="button" class="text-slate-400 hover:text-slate-200">✕</button>
+      </div>
+
+      <form id="personForm" class="mt-4 space-y-3">
+        <div>
+          <label class="text-xs text-slate-400">Names (comma separated)</label>
+          <textarea id="personNames" rows="3" required
+            class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            placeholder="e.g., Aviyan, Ayush, Bibek"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-2xl bg-emerald-500/15 border border-emerald-400/25 px-4 py-3 font-semibold hover:bg-emerald-500/25 transition">
+          Add
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scan Receipt Modal (CSV / image / PDF) -->
+  <div id="scanReceiptModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4">
+    <div class="w-full max-w-3xl rounded-3xl border border-white/10 bg-[#0B1020] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold">🧾 Scan Receipt (MVP)</h3>
+          <p class="text-xs text-slate-500 mt-1">Upload the CSV from Streamlit (item, price, category) or attach a receipt image/PDF.</p>
+        </div>
+        <button id="scanCloseBtn" type="button" class="text-slate-400 hover:text-slate-200">✕</button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="md:col-span-1 space-y-3">
+          <div>
+            <label class="text-xs text-slate-400">Receipt date</label>
+            <input id="receiptDate" type="date"
+              class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30"/>
+          </div>
+
+          <!-- ONE section: CSV / image / PDF -->
+          <div>
+            <label class="text-xs text-slate-400">Receipt file (CSV / image / PDF)</label>
+            <input
+              id="receiptFileInput"
+              type="file"
+              accept=".csv,text/csv,image/*,.pdf"
+              class="mt-1 w-full rounded-2xl border border-white/10 bg-[#070A12] px-4 py-2 text-sm"
+            />
+            <div id="receiptFilePreview" class="mt-2 text-xs text-slate-400"></div>
+            <p class="text-xs text-slate-500 mt-2">
+              CSV is used to auto-fill items; image/PDF is attached for reference.
+            </p>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400">Default people (optional)</label>
+            <div id="receiptDefaultPeople" class="mt-2 flex flex-wrap gap-2">
+              <p class="text-sm text-slate-500">Add people first.</p>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">New items default to these people (you can edit per item).</p>
+          </div>
+
+          <button id="addReceiptToExpensesBtn" type="button"
+            class="w-full rounded-2xl bg-cyan-500/15 border border-cyan-400/25 px-4 py-3 font-semibold hover:bg-cyan-500/25 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            Add items to expenses
+          </button>
+
+          <p id="scanMsg" class="text-xs text-slate-400"></p>
+        </div>
+
+        <div class="md:col-span-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs uppercase tracking-widest text-slate-400">Preview</p>
+            <p id="scanCount" class="text-xs text-slate-500">0 items</p>
+          </div>
+
+          <div class="mt-3 rounded-2xl border border-white/10 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-white/[0.03] text-slate-300">
+                  <tr class="border-b border-white/10">
+                    <th class="p-3 text-left font-semibold">Item</th>
+                    <th class="p-3 text-left font-semibold">Price</th>
+                    <th class="p-3 text-left font-semibold">Category</th>
+                    <th class="p-3 text-left font-semibold">Assign to</th>
+                  </tr>
+                </thead>
+                <tbody id="receiptItemsBody" class="divide-y divide-white/10">
+                  <tr>
+                    <td colspan="4" class="p-6 text-center text-slate-500">Upload a receipt CSV or attach a file.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="mt-2 text-xs text-slate-500">
+            Assignment = who shares that item. Share is calculated as price / number of assigned people.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .range-btn {
+      padding: .55rem .9rem;
+      border-radius: 1rem;
+      font-size: .9rem;
+      font-weight: 600;
+      color: rgba(226,232,240,.8);
+      transition: background .15s, color .15s, border-color .15s;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+    .range-btn:hover { background: rgba(255,255,255,.06); }
+    .range-btn.active {
+      background: rgba(255,255,255,.10);
+      color: white;
+      border-color: rgba(255,255,255,.10);
+    }
+    #scanReceiptModal > div {
+    max-height: 90vh;          /* fit inside viewport */
+    overflow-y: auto;          /* scroll inside card */
+    }
+  </style>
+
+  <script src="assets/js/guard.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

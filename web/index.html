@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: your shared CSS -->
+  <link rel="stylesheet" href="assets/css/app.css" />
+
+  <style>
+    /* Keep your color vibe, just make it look premium */
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .glass {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+    }
+    .ring-soft {
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 20px 50px rgba(2,6,23,0.55);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+  <!-- Top Gradient Backdrop -->
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-700 via-blue-900 to-slate-950"></div>
+    <div class="absolute inset-0 opacity-70 bg-grid"></div>
+    <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-indigo-400/10 blur-3xl"></div>
+
+    <!-- NAV -->
+    <header class="relative z-10">
+      <nav class="mx-auto max-w-7xl px-5 py-5 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 font-extrabold tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/10">💸</span>
+          <span class="text-xl">Expense Tracker</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm text-white/80">
+          <a href="#features" class="hover:text-white transition">Features</a>
+          <a href="#how" class="hover:text-white transition">How it works</a>
+          <a href="#faq" class="hover:text-white transition">FAQ</a>
+          <a href="login.html"
+             class="inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-5 py-2 font-bold hover:bg-white/90 transition">
+            Get Started
+          </a>
+        </div>
+
+        <a href="login.html"
+           class="md:hidden inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-4 py-2 font-bold hover:bg-white/90 transition">
+          Start
+        </a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative z-10">
+      <div class="mx-auto max-w-7xl px-5 pt-10 pb-16 md:pt-14 md:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <!-- Left -->
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/10 text-sm text-white/85">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Offline-first • Local storage • Optional cloud later
+            </div>
+
+            <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+              <span id="typewriter"></span>
+              <span class="text-white/50">—</span><br class="hidden md:block"/>
+              <span class="text-white/90">without the chaos.</span>
+            </h1>
+
+            <p class="mt-5 text-lg md:text-xl text-white/70 max-w-xl">
+              A clean expense tracker built for roommates and friend groups.
+              Log fast, split fairly, and see who owes what in seconds.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="login.html"
+                 class="inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-7 py-3 font-extrabold hover:bg-white/90 transition">
+                Get Started (Free)
+              </a>
+              <a href="#demo"
+                 class="inline-flex items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 px-7 py-3 font-bold text-white hover:bg-white/15 transition">
+                See Demo
+              </a>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-6 text-sm text-white/70">
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-300">✔</span> Fast logging
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-300">✔</span> Split by people
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-300">✔</span> Works offline
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (Preview Card) -->
+          <div class="lg:justify-self-end">
+            <div class="glass ring-soft rounded-3xl p-5 md:p-6 max-w-xl">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-white/80 text-sm">Preview</div>
+                <div class="text-white/60 text-xs">Local demo UI</div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/60 ring-1 ring-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-white/60 text-xs">Monthly Total</div>
+                    <div class="text-2xl md:text-3xl font-extrabold">$1,248.30</div>
+                  </div>
+                  <div class="rounded-xl bg-white/10 ring-1 ring-white/10 px-3 py-2 text-sm">
+                    🔥 Streak: 6 days
+                  </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-xl bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-white/60 text-xs">Top category</div>
+                    <div class="mt-1 font-bold">🍕 Food</div>
+                    <div class="text-white/60 text-sm">$420.15</div>
+                  </div>
+                  <div class="rounded-xl bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-white/60 text-xs">Most recent</div>
+                    <div class="mt-1 font-bold">Uber</div>
+                    <div class="text-white/60 text-sm">$18.70 • split 3 ways</div>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <div class="text-white/60 text-xs mb-2">Recent</div>
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between rounded-xl bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                      <div class="flex items-center gap-2">
+                        <span>🏠</span>
+                        <span class="font-medium">Rent</span>
+                        <span class="text-white/50 text-xs">• split 4</span>
+                      </div>
+                      <div class="font-bold">$600</div>
+                    </div>
+                    <div class="flex items-center justify-between rounded-xl bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                      <div class="flex items-center gap-2">
+                        <span>🍕</span>
+                        <span class="font-medium">Groceries</span>
+                        <span class="text-white/50 text-xs">• split 2</span>
+                      </div>
+                      <div class="font-bold">$74.12</div>
+                    </div>
+                    <div class="flex items-center justify-between rounded-xl bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                      <div class="flex items-center gap-2">
+                        <span>⚡</span>
+                        <span class="font-medium">Utilities</span>
+                        <span class="text-white/50 text-xs">• split 4</span>
+                      </div>
+                      <div class="font-bold">$39.80</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5 flex gap-3">
+                  <div class="flex-1 rounded-full bg-white text-slate-900 px-5 py-2 text-center font-extrabold">
+                    + Add Expense
+                  </div>
+                  <div class="rounded-full bg-white/10 ring-1 ring-white/15 px-5 py-2 font-bold text-center">
+                    Export
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-xs text-white/55">
+                This preview is a UI mock. Your real dashboard is in <span class="text-white/80">dashboard.html</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust bar -->
+        <div class="mt-12 md:mt-16 glass rounded-2xl px-5 py-4 ring-1 ring-white/10">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="text-white/75 text-sm">
+              Built for fast entry and clean splits — perfect for student households.
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-white/65">
+              <span class="rounded-full bg-white/5 ring-1 ring-white/10 px-3 py-1">No ads</span>
+              <span class="rounded-full bg-white/5 ring-1 ring-white/10 px-3 py-1">Offline-first</span>
+              <span class="rounded-full bg-white/5 ring-1 ring-white/10 px-3 py-1">Local storage</span>
+              <span class="rounded-full bg-white/5 ring-1 ring-white/10 px-3 py-1">Optional Firebase auth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features" class="bg-slate-950">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Everything you need — nothing you don’t.</h2>
+        <p class="mt-3 text-white/70">
+          Clean UI, simple flows, and just enough power to handle roommates, trips, and shared groceries.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">📝</div>
+          <h3 class="mt-3 font-bold text-lg">Quick expense entry</h3>
+          <p class="mt-2 text-white/70 text-sm">Add amount, category, date, and who it’s shared with — done.</p>
+        </div>
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">🤝</div>
+          <h3 class="mt-3 font-bold text-lg">Split fairly</h3>
+          <p class="mt-2 text-white/70 text-sm">Split by selected people and see individual totals instantly.</p>
+        </div>
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">📊</div>
+          <h3 class="mt-3 font-bold text-lg">Visual breakdown</h3>
+          <p class="mt-2 text-white/70 text-sm">Doughnut chart by category + monthly total summary.</p>
+        </div>
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">🔎</div>
+          <h3 class="mt-3 font-bold text-lg">Search & filter</h3>
+          <p class="mt-2 text-white/70 text-sm">Find expenses fast with search + category filters.</p>
+        </div>
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">🔒</div>
+          <h3 class="mt-3 font-bold text-lg">Simple auth</h3>
+          <p class="mt-2 text-white/70 text-sm">Email/Google/Phone via Firebase — clean and secure.</p>
+        </div>
+        <div class="rounded-2xl glass p-5">
+          <div class="text-2xl">📦</div>
+          <h3 class="mt-3 font-bold text-lg">Offline-first MVP</h3>
+          <p class="mt-2 text-white/70 text-sm">LocalStorage per user now, Room/SQLite later (Phase 1).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="bg-slate-950 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-extrabold">How it works</h2>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <div class="text-white/60 text-xs font-semibold">STEP 1</div>
+          <div class="mt-2 text-xl font-bold">Sign in</div>
+          <p class="mt-2 text-white/70 text-sm">Use Email/Google/Phone and we create your session.</p>
+        </div>
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <div class="text-white/60 text-xs font-semibold">STEP 2</div>
+          <div class="mt-2 text-xl font-bold">Add people</div>
+          <p class="mt-2 text-white/70 text-sm">Add roommates once. Reuse them for splits.</p>
+        </div>
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <div class="text-white/60 text-xs font-semibold">STEP 3</div>
+          <div class="mt-2 text-xl font-bold">Log expenses</div>
+          <p class="mt-2 text-white/70 text-sm">Dashboard updates totals, chart, and individual breakdown.</p>
+        </div>
+      </div>
+
+      <div id="demo" class="mt-12 rounded-3xl glass p-6 md:p-8 ring-soft">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-extrabold">Try the dashboard</h3>
+            <p class="mt-2 text-white/70 text-sm">You already have a full working dashboard page — run it locally and test.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="login.html"
+               class="rounded-full bg-white text-slate-900 px-6 py-3 font-extrabold hover:bg-white/90 transition">
+              Open Login
+            </a>
+            <a href="dashboard.html"
+               class="rounded-full bg-white/10 ring-1 ring-white/15 px-6 py-3 font-bold hover:bg-white/15 transition">
+              Open Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-slate-950 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-extrabold">FAQ</h2>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Is it free?</h3>
+          <p class="mt-2 text-white/70 text-sm">Yes. MVP is free. Premium features can come later (Phase 5).</p>
+        </div>
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Does it work offline?</h3>
+          <p class="mt-2 text-white/70 text-sm">Yes — your dashboard uses local storage. Cloud sync is Phase 4.</p>
+        </div>
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Do I need Firebase?</h3>
+          <p class="mt-2 text-white/70 text-sm">For login, yes. But the data is stored locally per user right now.</p>
+        </div>
+        <div class="rounded-2xl ring-1 ring-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">What’s next?</h3>
+          <p class="mt-2 text-white/70 text-sm">Receipt parsing + exports + analytics + better storage (Phase 2+).</p>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-8 py-3 font-extrabold hover:bg-white/90 transition">
+          Start Tracking
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/60 text-sm">© 2026 Expense Tracker • Built for speed + clarity</p>
+      <div class="flex items-center gap-5 text-sm text-white/70">
+        <a class="hover:text-white" href="#features">Features</a>
+        <a class="hover:text-white" href="#faq">FAQ</a>
+        <a class="hover:text-white" href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Your landing JS -->
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

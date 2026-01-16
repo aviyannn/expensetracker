@@ -1,0 +1,156 @@
+/* assets/css/app.css */
+
+/* -------- Base -------- */
+:root{
+  --bg-0: #020617;           /* slate-950 */
+  --bg-1: #0b1220;           /* deep navy */
+  --glass: rgba(255,255,255,.08);
+  --glass-border: rgba(255,255,255,.14);
+  --muted: rgba(255,255,255,.65);
+  --muted2: rgba(255,255,255,.45);
+  --text: rgba(255,255,255,.92);
+  --ring: rgba(255,255,255,.10);
+  --brand: #60a5fa;          /* blue-400 */
+  --brand2: #818cf8;         /* indigo-400 */
+  --good: #34d399;           /* emerald-400 */
+  --danger: #fb7185;         /* rose-400 */
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* Optional utility classes used in your HTML */
+.login-bg{
+  background: radial-gradient(1200px 800px at 20% 0%, rgba(59,130,246,0.35), transparent 60%),
+              radial-gradient(900px 700px at 100% 20%, rgba(99,102,241,0.25), transparent 55%),
+              linear-gradient(180deg, var(--bg-0), var(--bg-1));
+}
+
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bg-grid{
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* -------- Tabs (login) -------- */
+.tab-active{
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+}
+
+.tab-inactive{
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.75);
+}
+
+/* -------- Inputs (global) -------- */
+input, select, textarea{
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder{
+  color: rgba(255,255,255,.40);
+}
+
+/* Improve select arrow on dark backgrounds */
+select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,.55) 50%),
+    linear-gradient(135deg, rgba(255,255,255,.55) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(1em + 2px),
+    calc(100% - 13px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem !important;
+}
+
+/* -------- Tables (dark) -------- */
+table{
+  border-collapse: collapse;
+}
+
+thead th{
+  color: rgba(255,255,255,.75) !important;
+}
+
+tbody td{
+  color: rgba(255,255,255,.85);
+}
+
+tbody tr{
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+tbody tr:hover{
+  background: rgba(255,255,255,.06);
+}
+
+/* Make "Delete" look good on dark */
+button.text-red-500,
+button.text-red-600,
+button.text-red-700{
+  color: var(--danger) !important;
+}
+button.text-red-500:hover,
+button.text-red-600:hover,
+button.text-red-700:hover{
+  filter: brightness(1.08);
+}
+
+/* -------- Chart canvas container -------- */
+canvas{
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,.35));
+}
+
+/* -------- Scrollbar (nice on dark) -------- */
+::-webkit-scrollbar{
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track{
+  background: rgba(255,255,255,.04);
+}
+::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover{
+  background: rgba(255,255,255,.20);
+}
+
+/* -------- Small polish -------- */
+a{ color: inherit; }
+
+hr{
+  border-color: rgba(255,255,255,.10);
+}
+
+/* Toast look (your dashboard.js toast uses fixed + bg-emerald) */
+.toast{
+  background: rgba(16,185,129,.92);
+  color: #06120d;
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px){
+  .glass{
+    backdrop-filter: blur(10px);
+  }
+}
